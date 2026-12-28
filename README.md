@@ -47,7 +47,7 @@ improve the nucleus type or the nucleus boundary when the analysis needs it.
   <img src="assets/tenat_overview.png" width="850" alt="Overview of TENAT. (a) Conventional nuclei analysis fixes the trade-off between accuracy and cost at the model level. (b) TENAT runs a lightweight base model and lets classification refinement and boundary refinement be selected independently, giving the Eff, Cls, Seg, and Full modes.">
 </p>
 
-See the [project page](https://jae-hoon-jeong.github.io/projects/TENAT/) for the method, visualizations, and the interactive
+See the [project page](https://jae-hoon-jeong.github.io/projects/TENAT/) for visualizations and the interactive
 whole-slide demo.
 
 ## Inference Modes
