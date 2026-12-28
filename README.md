@@ -17,9 +17,16 @@
 <p align="center">
   <a href="#overview">Overview</a> ·
   <a href="#inference-modes">Inference Modes</a> ·
+  <a href="#models-and-data">Models &amp; Data</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#inference">Inference</a> ·
+  <a href="#training">Training</a> ·
+  <a href="#evaluation">Evaluation</a>
+  <br>
+  <a href="#reported-results">Results</a> ·
+  <a href="#documentation">Documentation</a> ·
   <a href="#release-status">Release Status</a> ·
-  <a href="#citation">Citation</a> ·
-  <a href="#contact">Contact</a>
+  <a href="#citation">Citation</a>
 </p>
 
 ## Overview
@@ -47,6 +54,61 @@ All four modes come from one trained model.
 
 The [demo viewer](https://jae-hoon-jeong.github.io/projects/TENAT/#demo) shows
 the predictions of each mode on whole-slide images.
+
+## Models and data
+
+| Artifact | Contents | Availability |
+|---|---|---|
+| Pretrained models | Checkpoints for the four inference modes | Coming soon |
+| Benchmark datasets | Dataset access and preparation instructions | Coming soon |
+| Configuration files | Model, training, and evaluation settings | Coming soon |
+
+## Setup
+
+Installation instructions, supported environments, and dependencies will be
+provided with the code release.
+
+## Inference
+
+### Patch-level inference
+
+Example commands and output formats will be added with the inference code.
+
+### Whole-slide inference
+
+Instructions for running TENAT on whole-slide images will be added with the
+code release. The [interactive demo](https://jae-hoon-jeong.github.io/projects/TENAT/#demo)
+is available now.
+
+### Selective refinement
+
+Examples for choosing Eff, Cls, Seg, and Full and allocating semantic refinement
+to selected patches will be provided with the inference guide.
+
+## Training
+
+Training commands, configuration files, and pretrained initialization
+instructions will be provided with the training code.
+
+## Evaluation
+
+Benchmark preparation, evaluation commands, and metric definitions will be
+provided with the evaluation code.
+
+## Reported results
+
+Benchmark accuracy, computational efficiency, and downstream analysis results
+will be added when the manuscript results are publicly released.
+
+## Documentation
+
+| Topic | Guide |
+|---|---|
+| Environment and installation | Coming soon |
+| Model weights and dataset preparation | Coming soon |
+| Patch and whole-slide inference | Coming soon |
+| Training and evaluation | Coming soon |
+| Reproduction of reported results | Coming soon |
 
 ## Release status
 
