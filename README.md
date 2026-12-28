@@ -31,7 +31,7 @@ refinement for nucleus type and a spatial refinement for nucleus boundaries.
 Users can therefore choose the computation that their analysis needs.
 
 <p align="center">
-  <img src="assets/tenat_overview.svg" width="1000" alt="TENAT overview: a lightweight base model followed by optional semantic and spatial refinement, giving the Eff, Cls, Seg, and Full modes">
+  <img src="assets/tenat_overview.png" width="850" alt="Overview of TENAT. (a) Conventional nuclei analysis fixes the trade-off between accuracy and cost at the model level. (b) TENAT runs a lightweight base model and lets classification refinement and boundary refinement be selected independently, giving the Eff, Cls, Seg, and Full modes.">
 </p>
 
 ## Inference modes
