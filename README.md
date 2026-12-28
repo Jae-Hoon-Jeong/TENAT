@@ -26,110 +26,179 @@
   <a href="#reported-results">Results</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="#release-status">Release Status</a> ·
-  <a href="#citation">Citation</a>
+  <a href="#citation-and-acknowledgments">Citation</a> ·
+  <a href="#license">License</a>
 </p>
 
 ## Overview
 
-TENAT detects, types, and outlines nuclei in H&E-stained whole-slide images.
-A lightweight base model performs all three tasks. Two optional refinements can
-be switched on at inference, independently and without retraining: a semantic
-refinement for nucleus type and a spatial refinement for nucleus boundaries.
-Users can therefore choose the computation that their analysis needs.
+TENAT detects, classifies, and outlines nuclei in H&E-stained whole-slide images.
+A lightweight base model performs all three tasks, and two optional refinements
+improve the nucleus type or the nucleus boundary when the analysis needs it.
+
+- **Selectable refinement:** classification and boundary refinement are switched
+  on independently at inference, without retraining.
+- **Computation matched to the task:** refining only what the analysis needs
+  takes less time than running the full model.
+- **Selective routing:** classification refinement can be limited to the patches
+  with the most uncertain nucleus types.
 
 <p align="center">
   <img src="assets/tenat_overview.png" width="850" alt="Overview of TENAT. (a) Conventional nuclei analysis fixes the trade-off between accuracy and cost at the model level. (b) TENAT runs a lightweight base model and lets classification refinement and boundary refinement be selected independently, giving the Eff, Cls, Seg, and Full modes.">
 </p>
 
-## Inference modes
+See the [project page](https://jae-hoon-jeong.github.io/projects/TENAT/) for the method, visualizations, and the interactive
+whole-slide demo.
+
+## Inference Modes
 
 All four modes come from one trained model.
 
-| Mode | Semantic refinement | Spatial refinement | Added computation | Typical use |
+| Mode | Classification refinement (semantic) | Boundary refinement (spatial) | Added computation | Typical use |
 |---|:---:|:---:|---|---|
 | **Eff** | – | – | None | Lowest compute |
 | **Cls** | ✓ | – | Foundation-model forward pass | Nucleus type matters most |
 | **Seg** | – | ✓ | Local spatial refiner | Nucleus boundary matters most |
 | **Full** | ✓ | ✓ | Both | Both matter |
 
-The [demo viewer](https://jae-hoon-jeong.github.io/projects/TENAT/#demo) shows
-the predictions of each mode on whole-slide images.
-
-## Models and data
+## Models and Data
 
 | Artifact | Contents | Availability |
 |---|---|---|
-| Pretrained models | Checkpoints for the four inference modes | Coming soon |
-| Benchmark datasets | Dataset access and preparation instructions | Coming soon |
+| Pretrained checkpoints | Base model and refinement module | Coming soon |
+| Benchmark datasets | [PanNuke](https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke), [PAIP2020](https://paip2020.grand-challenge.org/), [TCGA](https://portal.gdc.cancer.gov) | From the original providers; preparation guide coming soon |
 | Configuration files | Model, training, and evaluation settings | Coming soon |
 
 ## Setup
 
-Installation instructions, supported environments, and dependencies will be
-provided with the code release.
+### Environment
+
+Supported platforms and hardware requirements. *Coming soon.*
+
+### Dependencies
+
+Required packages and versions. *Coming soon.*
+
+### Installation
+
+Installation steps and an installation check. *Coming soon.*
 
 ## Inference
 
 ### Patch-level inference
 
-Example commands and output formats will be added with the inference code.
+Commands and output format for image patches. *Coming soon.*
 
 ### Whole-slide inference
 
-Instructions for running TENAT on whole-slide images will be added with the
-code release. The [interactive demo](https://jae-hoon-jeong.github.io/projects/TENAT/#demo)
-is available now.
+Commands and output format for whole-slide images. *Coming soon.*
+Example predictions are available in the [demo viewer](https://jae-hoon-jeong.github.io/projects/TENAT/#demo).
 
-### Selective refinement
+### Selective refinement and routing
 
-Examples for choosing Eff, Cls, Seg, and Full and allocating semantic refinement
-to selected patches will be provided with the inference guide.
+Choosing a mode and setting the share of patches that receive classification
+refinement. *Coming soon.*
 
 ## Training
 
-Training commands, configuration files, and pretrained initialization
-instructions will be provided with the training code.
+### Base model training
+
+*Coming soon.*
+
+### Refinement module training
+
+*Coming soon.*
+
+### Training configurations
+
+*Coming soon.*
 
 ## Evaluation
 
-Benchmark preparation, evaluation commands, and metric definitions will be
-provided with the evaluation code.
+### Benchmark preparation
 
-## Reported results
+Dataset layout, splits, and preprocessing. *Coming soon.*
 
-Benchmark accuracy, computational efficiency, and downstream analysis results
-will be added when the manuscript results are publicly released.
+### Evaluation commands
+
+mPQ and bPQ follow the official
+[PanNuke metrics](https://github.com/TissueImageAnalytics/PanNuke-metrics).
+Commands: *Coming soon.*
+
+### Reproduction of reported results
+
+Checkpoints, configurations, and commands for each reported result. *Coming soon.*
+
+## Reported Results
+
+PanNuke accuracy (×100, higher is better) and the cost of processing one
+whole-slide image (lower is better):
+
+| Method | mPQ | bPQ | avgPQ | Runtime (min) | GPU energy (Wh) |
+|---|---:|---:|---:|---:|---:|
+| HoVer-Net | 46.29 | 65.96 | 39.7 | 24.78 | 49.0 |
+| CellViT-SAM-H | 49.80 | 67.93 | 43.1 | 25.15 | 54.3 |
+| PromptNucSeg-H | 51.23 | 69.24 | 44.3 | 37.96 | 112.4 |
+| NuHTC | 50.95 | 69.48 | 44.9 | 52.67 | 80.2 |
+| NuLite-T | 49.0 | 67.0 | 41.9 | 17.27 | **11.8** |
+| NuLite-H | 49.6 | 67.7 | 42.5 | 17.45 | 15.7 |
+| **TENAT Eff** | 50.07 | 68.02 | 44.3 | **7.66** | 12.1 |
+| **TENAT Cls** | 50.87 | 68.02 | 45.1 | 14.66 | 49.1 |
+| **TENAT Seg** | 52.24 | **70.88** | 46.4 | 22.12 | 58.4 |
+| **TENAT Full** | **53.07** | **70.88** | **47.3** | 32.30 | 100.3 |
+
+<p align="center">
+  <a href="https://jae-hoon-jeong.github.io/projects/TENAT/#cost">
+    <img src="assets/pareto_runtime.svg" width="620" alt="Pareto frontier of PanNuke avgPQ against whole-slide runtime. The four TENAT modes extend the frontier of the comparison methods.">
+  </a>
+  <br>
+  <sub>Accuracy and runtime. Dashed: frontier of the comparison methods. Solid: frontier with TENAT.</sub>
+</p>
+
+<sub>Accuracy and cost come from separate measurements. TENAT accuracy is the mean
+over three PanNuke splits; the accuracy of the other methods is as reported in
+their papers. Cost was measured on one TCGA slide with one RTX A5000, using the
+TENAT v1.0.1 package and public checkpoints of the other methods. avgPQ is the mean PQ of the five
+nucleus types.</sub>
+
+More results on the project page:
+[PanNuke](https://jae-hoon-jeong.github.io/projects/TENAT/#results) ·
+[Efficiency and routing](https://jae-hoon-jeong.github.io/projects/TENAT/#cost) ·
+[Tumour-region analysis](https://jae-hoon-jeong.github.io/projects/TENAT/#tumour)
 
 ## Documentation
 
 | Topic | Guide |
 |---|---|
-| Environment and installation | Coming soon |
-| Model weights and dataset preparation | Coming soon |
-| Patch and whole-slide inference | Coming soon |
-| Training and evaluation | Coming soon |
-| Reproduction of reported results | Coming soon |
+| Installation, checkpoints, and dataset preparation | Coming soon |
+| Patch-level and whole-slide inference | Coming soon |
+| Training | Coming soon |
+| Evaluation and reproduction | Coming soon |
 
-## Release status
-
-**The code and model weights have not been released yet.** This repository
-currently contains only this README and the overview figure.
+## Release Status
 
 | Item | Status |
 |---|---|
 | Project page and demo viewer | [Available](https://jae-hoon-jeong.github.io/projects/TENAT/) (draft) |
 | Paper | Manuscript in preparation |
-| Inference code | Coming soon |
-| Training and evaluation code | Coming soon |
+| Inference, training, and evaluation code | Coming soon |
 | Model weights | Coming soon |
-| License | To be specified with the code release |
 
 TENAT is a research project and is not intended for clinical or diagnostic use.
 
-## Citation
+## Citation and acknowledgments
 
-Citation information will be added when the paper is available.
+BibTeX: *coming soon, with the paper.*
 
-## Contact
+We thank the providers of PanNuke, PAIP2020, and TCGA, and the authors of
+[PanNuke-metrics](https://github.com/TissueImageAnalytics/PanNuke-metrics),
+[HoVer-Net](https://github.com/vqdang/hover_net),
+[CellViT](https://github.com/TIO-IKIM/CellViT),
+[PromptNucSeg](https://github.com/windygoo/PromptNucSeg),
+[NuHTC](https://github.com/boyden/NuHTC), and
+[NuLite](https://github.com/CosmoIknosLab/NuLite) for their public code and models.
+Third-party components used in TENAT will be listed with the code release.
 
-For questions, please [open an issue](https://github.com/Jae-Hoon-Jeong/TENAT/issues).
+## License
+
+*Coming soon.* The license will be specified with the code release.
